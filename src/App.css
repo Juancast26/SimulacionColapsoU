@@ -1,38 +1,52 @@
-/* Importamos una fuente moderna desde Google Fonts para mejorar la tipografía */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
 
-/* --- Estilos Globales --- */
 body {
   margin: 0;
   font-family: 'Poppins', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #1a1a2e; /* Fondo oscuro aplicado a toda la página */
+  
+  /* CAMBIO CLAVE 1: Fondo oscuro casi negro (Dark Charcoal) */
+  background: #111827; 
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
 }
 
-/* --- Contenedor Principal (CLAVE PARA CENTRAR) --- */
+/* --- Contenedor Principal --- */
 .app-container {
   display: flex;
-  align-items: center;      /* Centra verticalmente */
-  justify-content: center;  /* Centra horizontalmente */
-  min-height: 100vh;      /* Ocupa toda la altura de la pantalla */
-  padding: 1rem;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  
+  /* CAMBIO CLAVE 2: Usar el mismo color para el contenedor principal para consistencia */
+  background: #111827; 
+  
+  padding: 20px;
   box-sizing: border-box;
 }
 
-/* --- Tarjeta del Formulario --- */
 .form-card {
   width: 100%;
   max-width: 400px;
-  background: #16213e; /* Un azul oscuro para la tarjeta */
-  padding: 2.5rem;
-  border-radius: 15px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #16213e;
+  padding: 2rem;
+  border-radius: 12px;
+  /* La sombra oscura debe ser más sutil en un fondo oscuro */
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); 
   color: #e0e1dd;
+  transition: transform 0.3s ease;
 }
 
-/* --- Encabezado del Formulario --- */
+.form-card:hover {
+  transform: translateY(-5px);
+}
+
+/* --- Encabezado --- */
 .form-header {
   text-align: center;
   margin-bottom: 2rem;
@@ -50,7 +64,7 @@ body {
   color: #a7a9be;
 }
 
-/* --- Grupos de Inputs y Etiquetas --- */
+/* --- Inputs --- */
 .input-group {
   margin-bottom: 1.5rem;
 }
@@ -84,7 +98,7 @@ body {
 button {
   width: 100%;
   padding: 0.8rem;
-  background: #5a67d8; /* Color principal del botón */
+  background: #5a67d8;
   color: white;
   border: none;
   border-radius: 8px;
@@ -94,7 +108,7 @@ button {
   transition: background-color 0.3s, transform 0.2s;
 }
 
-button:hover:not(:disabled) {
+button:hover {
   background-color: #434190;
   transform: translateY(-2px);
 }
@@ -105,19 +119,20 @@ button:disabled {
   opacity: 0.7;
 }
 
-/* --- Contenedor de Mensajes de Éxito --- */
+/* --- Mensaje de Éxito --- */
 .message-container {
   margin-top: 1.5rem;
-  max-height: 150px; /* Altura máxima para que no se desborde */
-  overflow-y: auto; /* Scroll si hay muchos mensajes */
-  background: rgba(0,0,0,0.2);
+  /* Nota: Reducir max-height es mejor para evitar que el bucle de 1M de mensajes llene la pantalla */
+  max-height: 50px; 
+  overflow-y: auto;
+  background: rgba(0,0,0,0.4); /* Oscurecer un poco más el fondo del mensaje */
   padding: 1rem;
   border-radius: 8px;
   border: 1px solid #4a5568;
 }
 
 .success-message {
-  color: #48bb78; /* Verde para el éxito */
+  color: #48bb78;
   font-size: 0.9rem;
   margin: 0.2rem 0;
   text-align: center;
