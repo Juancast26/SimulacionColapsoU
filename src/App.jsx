@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import './App.css'; 
 
 function App() {
- 
+  
   const [productData, setProductData] = useState({
     name: '',
     code: '',
@@ -47,19 +47,25 @@ function App() {
     }
   };
 
+  
   const handleCreateProduct = (e) => {
     e.preventDefault();
     setIsProcessing(true);
     setMessages([]);
 
+    
     const successMessage = "producto registrado correctamente"; 
     
+    
     for (let i = 1; i <= 1000000; i++) {
+     
       setMessages(prevMessages => [...prevMessages, successMessage]); 
     }
 
+    
     setIsProcessing(false);
   };
+  
   
   const displayValue = formatCurrency(productData.value);
 
@@ -101,9 +107,10 @@ function App() {
           </button>
         </form>
         
-        {/* Aquí se mostrarán los mensajes (los 1,000,000 de mensajes si no se congela antes) */}
+        {}
         <div className="message-container">
           {messages.map((msg, index) => (
+            
             <p key={index} className="success-message">{msg}</p>
           ))}
         </div>
