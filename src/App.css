@@ -6,7 +6,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   
-  /* CAMBIO CLAVE 1: Fondo oscuro casi negro (Dark Charcoal) */
   background: #111827; 
   
   display: flex;
@@ -23,7 +22,6 @@ body {
   width: 100%;
   height: 100vh;
   
-  /* CAMBIO CLAVE 2: Usar el mismo color para el contenedor principal para consistencia */
   background: #111827; 
   
   padding: 20px;
@@ -36,7 +34,6 @@ body {
   background: #16213e;
   padding: 2rem;
   border-radius: 12px;
-  /* La sombra oscura debe ser más sutil en un fondo oscuro */
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); 
   color: #e0e1dd;
   transition: transform 0.3s ease;
@@ -122,10 +119,9 @@ button:disabled {
 /* --- Mensaje de Éxito --- */
 .message-container {
   margin-top: 1.5rem;
-  /* Nota: Reducir max-height es mejor para evitar que el bucle de 1M de mensajes llene la pantalla */
   max-height: 50px; 
   overflow-y: auto;
-  background: rgba(0,0,0,0.4); /* Oscurecer un poco más el fondo del mensaje */
+  background: rgba(0,0,0,0.4);
   padding: 1rem;
   border-radius: 8px;
   border: 1px solid #4a5568;
