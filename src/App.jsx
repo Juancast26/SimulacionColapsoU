@@ -2,17 +2,17 @@ import React, { useState } from 'react';
 import './App.css';
 
 function App() {
-  // Estado del producto
+  // El 'value' se almacena como una cadena de texto sin formato (solo dígitos)
   const [productData, setProductData] = useState({
     name: '',
     code: '',
-    value: '',
+    value: '', // Almacena la entrada de usuario sin formato (ej: "1500000")
   });
 
   const [isProcessing, setIsProcessing] = useState(false);
   const [messages, setMessages] = useState([]);
 
-  // 🧮 Formatear el valor a moneda (pesos colombianos)
+  // Formatear el valor a moneda (usa la cadena de dígitos puros del estado)
   const formatCurrency = (value) => {
     const cleanValue = value.replace(/[^0-9]/g, '');
     const numberValue = parseInt(cleanValue, 10);
@@ -39,40 +39,29 @@ function App() {
     }
   };
 
-  // 🚨 FUNCIÓN DE SIMULACIÓN DE COLAPSO 🚨
-  const handleCollapseSimulation = (e) => {
+  // 🚨 FUNCIÓN DE COLAPSO SOLICITADA 🚨
+  const handleCreateProduct = (e) => {
     e.preventDefault();
     setIsProcessing(true);
     setMessages([]);
 
-    const successMessage = "producto registrado correctamente";
-
-    // ❗ Este bucle bloquea el hilo principal — simula un colapso.
+    // 1. MENSAJE FINAL SOLICITADO
+    const successMessage = "producto registrado correctamente"; 
+    
+    // 2. BUCLE BLOQUEANTE SÍNCRONO DE 1,000,000 DE ITERACIONES
+    // Esta operación síncrona de alto volumen de actualizaciones de estado
+    // forzará el bloqueo y la congelación del navegador temporalmente.
     for (let i = 1; i <= 1000000; i++) {
-      setMessages((prevMessages) => [...prevMessages, successMessage]);
+      // El navegador se congelará intentando procesar 1 millón de estas llamadas.
+      setMessages(prevMessages => [...prevMessages, successMessage]); 
     }
 
+    // El hilo solo se libera aquí una vez que el bucle de 1 millón termina,
+    // o el navegador se ha colapsado o ha optimizado/descartado las llamadas.
     setIsProcessing(false);
   };
-
-  // 🟢 FUNCIÓN ESTABLE — Simulación Asíncrona 🟢
-  const handleStableSimulation = async (e) => {
-    e.preventDefault();
-    setMessages([]);
-    setIsProcessing(true);
-
-    const successMessage = "producto registrado correctamente";
-    const duration = 3000; // 3 segundos
-
-    await new Promise((resolve) => setTimeout(resolve, duration));
-
-    setIsProcessing(false);
-    setMessages([
-      `✅ ${successMessage}.`,
-      `Proceso finalizado sin colapso (duración: ${duration} ms).`,
-    ]);
-  };
-
+  
+  // Obtenemos el valor formateado ($ 1.500.000) para MOSTRAR en el input
   const displayValue = formatCurrency(productData.value);
 
   return (
@@ -144,18 +133,12 @@ function App() {
             </button>
           </div>
         </form>
-
-        {/* Mensajes */}
+        
+        {/* Aquí se mostrarán los mensajes (los 1,000,000 de mensajes si no se congela antes) */}
         <div className="message-container">
           {messages.map((msg, index) => (
-            <p
-              key={index}
-              className={
-                msg.startsWith('✅') ? 'success-message' : 'error-message'
-              }
-            >
-              {msg}
-            </p>
+            // Nota: Aquí el index es crucial para el rendimiento si se llega a 1M
+            <p key={index} className="success-message">{msg}</p>
           ))}
         </div>
       </div>
