@@ -137,3 +137,45 @@ button:disabled {
   margin: 0.2rem 0;
   text-align: center;
 }
+
+/* --- Grupo de Botones --- */
+.button-group {
+  display: flex;
+  gap: 12px;
+  margin-top: 1.5rem;
+}
+
+/* --- Botón de Simulación Colapso --- */
+.collapse-btn {
+  background: #e53e3e; /* Rojo brillante */
+  flex: 1;
+}
+
+.collapse-btn:hover {
+  background: #c53030;
+  transform: translateY(-2px);
+}
+
+/* --- Botón de Simulación Estable --- */
+.stable-btn {
+  background: #38a169; /* Verde éxito */
+  flex: 1;
+}
+
+.stable-btn:hover {
+  background: #2f855a;
+  transform: translateY(-2px);
+}
+
+/* --- Mensajes --- */
+.success-message {
+  color: #68d391;
+  font-weight: 500;
+  text-align: center;
+}
+
+.error-message {
+  color: #f56565;
+  font-weight: 500;
+  text-align: center;
+}
